@@ -2,12 +2,12 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>A Month of Sending</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Caveat:wght@500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Playwrite+IE&family=Boldonse&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* VOICE: warm, intimate, honest; a visual essay told from inside one sender's month.
    IDEA: a WhatsApp thread and a transfer receipt, turned over to show the life behind them.
    PICTURE: Abena, her phone, her week of hours, her real receipt.
-   COLOUR and TYPE: morning gold to night indigo to dawn; DM Sans for story, Caveat for her thoughts, DM Mono for money.
+   COLOUR and TYPE: Sanzo Wada combination 325 (Eugenia red, Naples yellow, yellow ocher, deep slate green); Roslindale for headings (Fraunces where it isn't installed), Instrument Sans for story, Playwrite IE for her thoughts, Boldonse for big numbers, DM Mono for receipts.
    LAYOUT: one column of scenes; sticky graphic + scrolling steps for her week. */
 :root{color-scheme:light dark;
  --bg:light-dark(#fbf8f2,#12141f);--ink:light-dark(#1d1b22,#eeeaf2);--mute:light-dark(#6a6570,#a7a1b0);
@@ -152,6 +152,76 @@ html{scroll-snap-type:y proximity}
 .rslot{overflow:hidden;padding-top:6px}.receipt.printing{animation:printout 1.4s steps(14) both}@keyframes printout{from{clip-path:inset(0 0 100% 0);transform:translateY(-30px)}to{clip-path:inset(0 0 0 0);transform:none}}
 .rbar{display:flex;height:22px;border-radius:4px;overflow:hidden;margin:6px 0 10px;background:#eee}.rbar i{display:block}
 #cb button span,#cl button span{font-size:1.1em}
+
+/* ===================== RESTYLE (Dec 17): Wada combo 325 + new type ===================== */
+@font-face{font-family:Roslindale;src:url("fonts/Roslindale Font Family/Roslindale_Web/fonts/Roslindale-DisplayBold-Testing.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Roslindale;src:url("fonts/Roslindale Font Family/Roslindale_Web/fonts/Roslindale-DisplayRegular-Testing.woff2") format("woff2");font-weight:400;font-display:swap}
+:root{
+ --wada-red:#da525d;--wada-naples:#fbe6a0;--wada-ocher:#e2b540;--wada-green:#112f2c;
+ --bg:light-dark(#fdf6e1,#0b1f1d);--ink:light-dark(#112f2c,#fbe6a0);--mute:light-dark(#46605b,#c9c3a0);
+ --card:light-dark(#fffbee,#16352f);--line:light-dark(#eadcae,#2b4a44);
+ --gold:#e2b540;--green:#112f2c;--red:#b8404b;--pink:#f0a7ad;--indigo:#112f2c;--scrub:#0e9fc2;
+ --thought:light-dark(#fff4cf,#24433d);
+ --head:Roslindale,"Fraunces",Georgia,serif;--hand:"Playwrite IE",cursive;--num:Boldonse,"Instrument Sans",sans-serif}
+body{font-family:"Instrument Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:var(--head);font-weight:700;letter-spacing:.005em}
+h3{font-family:"Instrument Sans",sans-serif;font-weight:700}
+.think,.thanks .hand,.hand{font-family:var(--hand);font-size:clamp(18px,2.1vw,22px);line-height:1.55}
+.pot,.guessout,.bigstat,.tally b{font-family:var(--num);font-weight:400;letter-spacing:.01em}
+.pot{font-size:clamp(28px,4vw,40px)}.bigstat{font-size:clamp(40px,7vw,68px);color:var(--wada-ocher)}
+.night{background:#112f2c;color:#fbe6a0}.night .think{color:#fbe6a0}
+.night .mute,.night .src{color:#c9c3a0}
+.night .card,.night .steps .st>div{background:#1b3e39;border-color:#2b4a44;color:#fbe6a0}
+.hero{background:linear-gradient(180deg,#fbe6a0 0%,#f3d27a 60%,#e2b540 100%);color:#112f2c}.hero p{color:#1b3e39}
+#start{background:radial-gradient(circle at 80% 10%,#1f4a43 0,#0b1f1d 60%);color:#fbe6a0}
+#start h1{font-family:var(--head);letter-spacing:.02em}
+#start .bar{border-left-color:#fbe6a0}
+#start button{color:#fbe6a0;border-color:#fbe6a0}
+#start button:hover,#start button:focus-visible{background:#e2b540;color:#112f2c;border-color:#e2b540}
+.thanks{background:radial-gradient(circle at 20% 90%,#1f4a43 0%,#0b1f1d 60%)}.thanks .hand{color:#e2b540}
+.again:hover,.again:focus-visible,#yprint{background:#e2b540;color:#112f2c;border-color:#e2b540}
+.receipt{color:#112f2c;background:#fffdf4}
+.receipt:after{background:radial-gradient(circle at 8px 0,transparent 7px,#fffdf4 8px) 0 0/16px 10px}
+button[aria-pressed=true]{background:#112f2c;color:#fbe6a0;border-color:#112f2c}
+.cue{background:#e2b540!important;color:#112f2c!important}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e2b540}
+
+/* ---------- step into their month (character cards) ---------- */
+.playband{background:#fdf6e1}
+.eyebrow{letter-spacing:.12em;text-transform:uppercase;font-size:14px;font-weight:700;color:#8a3a42;margin:0 0 6px}
+.pcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin-top:22px}
+.pcard{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;border-radius:14px;padding:22px 22px 18px;background:var(--d);color:var(--l);border:0;min-height:230px;transition:transform .25s ease,box-shadow .25s ease;box-shadow:0 10px 24px #0002}
+.pcard:hover,.pcard:focus-visible{transform:translateY(-4px);box-shadow:0 18px 34px #0003}
+.pc-top{display:flex;flex-direction:column;gap:2px;border-bottom:3px solid var(--a);padding-bottom:10px;width:100%}
+.pc-name{font:700 30px/1.05 var(--head)}.pc-route{font:italic 15px var(--head)}
+.pc-job{font-weight:600;font-size:16px}.pc-line{font-size:15px;line-height:1.45;flex:1}
+.pc-play{margin-top:6px;background:var(--l);color:var(--d);border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px;letter-spacing:.04em}
+.pgame{margin-top:22px;background:var(--l);color:var(--d);border-radius:18px;padding:clamp(18px,3vw,34px);box-shadow:0 16px 36px #0002}
+.psnap{border-bottom:3px solid var(--a);padding-bottom:16px;margin-bottom:18px}
+.ps-name{font:700 clamp(30px,4vw,44px)/1.05 var(--head)}.ps-meta{font-size:17px;margin:4px 0 12px}
+.ps-facts{display:flex;flex-wrap:wrap;gap:12px}.ps-facts span{background:var(--d);color:var(--l);border-radius:10px;padding:10px 14px;font-size:14px}.ps-facts b{display:block;font:22px var(--num);margin-bottom:4px}
+.ps-line{margin:12px 0 0;font-size:16px}
+.pyou{grid-template-columns:auto minmax(0,260px)}.pyou input,.pyou select{background:#fff8;color:var(--d);border-color:var(--d)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:18px}
+.pstep{background:#fffdf4;color:#1d1b22;border-radius:14px;padding:18px 20px}
+.pstep h3{display:flex;align-items:center;gap:10px;margin-bottom:8px;color:var(--d)}
+.pnum{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--d);color:var(--l);font:16px var(--num)}
+.ppot{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin:4px 0 10px}.ppot b{font:26px var(--num);color:var(--d)}.ppot span{font-size:14px;color:#6a6570}
+.pstep .req{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;margin:0;border:0;border-bottom:1px solid #eadfc4;border-radius:0;background:none;box-shadow:none}.pstep .req>div:first-child{flex:1}.pstep .step b{min-width:58px;text-align:center}
+.pstep .req .bar{height:6px;border-radius:4px;background:#efe6cc;margin-top:6px;overflow:hidden}.pstep .req .bar i{display:block;height:100%;width:0;background:var(--d);transition:width .3s}
+.pstep .step{display:flex;align-items:center;gap:6px}.pstep .step button{width:40px;min-height:40px;padding:0}
+.pstep input.yu-ask,.pstep input.yu-amt{display:inline-block;margin:0}.yu-ask{width:60%;font:inherit;font-size:15px;padding:4px 8px;border:1.5px solid #d9cfae;border-radius:8px}.yu-amt{width:30%;font:inherit;font-size:15px;padding:4px 8px;border:1.5px solid #d9cfae;border-radius:8px}
+.pst{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;border-radius:12px;margin:0 0 8px;padding:10px 14px;background:#fff;border:1.5px solid #e2d8bb;color:#1d1b22}
+.pst span:first-child{font-size:22px}.pst b{display:block;font-size:16px}.pst small{display:block;font-size:13px;color:#5b5f5a;line-height:1.4}
+.pst[aria-pressed=true]{background:var(--d);color:var(--l);border-color:var(--d)}.pst[aria-pressed=true] small{color:var(--l)}
+.pst:disabled{opacity:.75;cursor:not-allowed;background:repeating-linear-gradient(135deg,#fff,#fff 8px,#f3eedf 8px,#f3eedf 16px)}
+#pscale{width:100%;color:var(--d)}
+.pstep .think{color:#1d1b22;margin:6px 0 0}
+.pprint{background:var(--d)!important;color:var(--l)!important;border:0;font-weight:700;margin-bottom:12px}
+.rsign{text-align:center;margin-top:14px;font-family:var(--hand);font-size:18px;color:var(--d)}
+#pback{margin-top:16px;background:transparent;border-color:var(--d);color:var(--d)}
+@media (max-width:560px){.pgrid{grid-template-columns:1fr}.pyou{grid-template-columns:1fr}}
+.bridge{background:#1b3e39;border-left:4px solid #e2b540;border-radius:8px;padding:12px 16px;font-size:17px;max-width:64ch}
 </style></head><body>
 
 
@@ -259,7 +329,7 @@ html{scroll-snap-type:y proximity}
 <!-- EDIT: chapter 5, Her Week text below -->
 <section class="chap" data-t="Her week"><div class="band night"><div class="wrap">
  <h2 class="reveal">The fee is the part you can see</h2>
- <p class="reveal">The rest is paid in hours. Here is Abena's week, one square per hour.</p><div class="cue">👉 Tap "What happens next" to change her week</div>
+ <p class="reveal">The rest is paid in hours. Here is Abena's week, one square per hour.</p><p class="bridge reveal" id="wbridge" aria-live="polite"></p><div class="cue">👉 Tap "What happens next" to change her week</div>
  <div class="scrolly">
   <div class="sticky">
    <div class="weekfig"><svg id="week" role="img" aria-label="Abena's week as 168 hour squares coloured by activity"></svg></div>
@@ -344,24 +414,43 @@ html{scroll-snap-type:y proximity}
  <div class="peoplefig reveal" style="height:420px"><svg id="gaps" role="img" aria-label="Clusters of dots per theme; extra work is an empty dashed circle"></svg></div>
  </div></div></section>
 
-<!-- EDIT: chapter 11, Your Turn text below -->
-<section class="chap" data-t="Your receipt"><div class="band night"><div class="wrap two">
+<!-- EDIT: chapter 11, Step into their month (character cards). The characters themselves are in the JS: search for EDIT CHARACTERS HERE -->
+<section class="chap" data-t="Play" id="play"><div class="band playband"><div class="wrap">
  <div class="reveal">
-  <h2>Your turn: what did your last transfer really cost?</h2>
-  <p>Abena isn’t the only first-born, the only breadwinner. If you’ve sent money home, fill this in and get your full receipt: the part the app shows, and the part it doesn’t. Nothing here is saved.</p>
-  <div class="cue">🧾 Fill it in, then print your receipt</div>
-  <div class="yform">
-   <label for="ys">Amount sent ($)</label><input type="number" id="ys" value="200" min="1">
-   <label for="yf">Fee you paid ($)</label><input type="number" id="yf" placeholder="e.g. 4.99" min="0">
-   <label for="ym">How it was received</label><select id="ym"><option value="cash">Cash pickup</option><option value="mobile">Mobile wallet</option><option value="bank">Bank account</option></select>
-   <label for="yw">Your hourly pay ($)</label><input type="number" id="yw" placeholder="e.g. 19.23" min="0">
-  </div>
-  <p class="small" style="margin:14px 0 6px">What the receipt didn’t show (tick any)</p>
-  <div class="checks" id="ychecks"></div>
-  <button id="yprint" class="primary" style="margin-top:16px">Print my receipt</button>
-  <p class="src">Hidden exchange-rate margin: the average for the US to Ghana route by how it’s received (World Bank RPW, Aug 2025: cash 2.54%, bank 1.11%, mobile wallet 0.88%).</p>
+  <p class="eyebrow">Your turn</p>
+  <h2>Abena is one of millions. Step into another month.</h2>
+  <p>Every sender juggles the same things: what home needs, what they can spare, and what it costs them to close the gap. Pick a card and make their choices, or play as yourself.</p>
+  <div class="cue">🃏 Pick a card</div>
  </div>
- <div class="reveal"><div class="rslot"><div class="receipt" id="yr" aria-live="polite"></div></div></div>
+ <div class="pcards reveal" id="pcards" role="list"></div>
+ <div class="pgame" id="pgame" hidden>
+  <div class="psnap" id="psnap"></div>
+  <div class="pgrid">
+   <div class="pstep">
+    <h3><span class="pnum">1</span> The asks</h3>
+    <p class="small" id="paskIntro"></p>
+    <div class="ppot"><b id="ppot">$0</b><span id="punmet"></span></div>
+    <div id="pasks"></div>
+   </div>
+   <div class="pstep">
+    <h3><span class="pnum">2</span> Make it stretch</h3>
+    <p class="small" id="pstretchIntro">What will they give up, or take on, to close the gap?</p>
+    <div id="pstretch"></div>
+   </div>
+   <div class="pstep">
+    <h3><span class="pnum">3</span> The balance</h3>
+    <svg id="pscale" viewBox="0 0 400 230" role="img" aria-label="A balance scale weighing what sending costs them against what it gives them"></svg>
+    <p class="think" id="pthink" aria-live="polite"></p>
+   </div>
+   <div class="pstep">
+    <h3><span class="pnum">4</span> <span id="precH">Their receipt</span></h3>
+    <button id="pprint" class="pprint">Send it and print the receipt</button>
+    <div class="rslot"><div class="receipt" id="prec" aria-live="polite"></div></div>
+   </div>
+  </div>
+  <p class="src" id="psrc"></p>
+  <button id="pback">← Pick another card</button>
+ </div>
 </div></div></section>
 
 <!-- EDIT: closing, Thank you text below -->
@@ -388,6 +477,8 @@ html{scroll-snap-type:y proximity}
 <footer id="foot" class="small mute"><div>
  <p><b>About Abena.</b> She's a composite. Her job, pay and schedule come from Maryland and national data (BLS nursing assistant wages, PHI direct care workforce data, typical CNA shift patterns). Her family's asks and her thoughts are written from patterns in the research, not from one person's life.</p>
  <p><b>Sources.</b> World Bank Remittance Prices Worldwide. Western Union, The Value of Remittance (2023). Bahati &amp; Waiswa (2026); Simoni et al. (2020); Yeates et al. (2019); Huennekes (2018); Boccagni (2015); Adegbile et al. (2025); and 34 more studies in my research workbook. PHI Direct Care Workers Key Facts (2025). Maryland Board of Nursing (CNA training: 100 hours).</p>
+ <p><b>Step into another month.</b> Tunde, Maria, Ravi and Lucía are composites too. Route costs: World Bank Remittance Prices Worldwide, Q3 2025. Pay: UK National Living Wage (April 2025) and UK student visa work rules; Government of Canada Job Bank (Ontario personal support workers); US Bureau of Labor Statistics (agricultural workers, California); Human Rights Watch reporting on migrant construction workers in the UAE (Ravi's pay and recruitment debt are illustrative). Amounts are shown in US dollars a month.</p>
+ <p><b>Images and type.</b> Photo of Abena and currency photos: Adobe Stock, used under licence, cropped and compressed. Illustrations: unDraw (open licence). Colours: Sanzo Wada, A Dictionary of Color Combinations (combination 325 for the site; 343, 310, 296, 278 and 190 for the cards). Type: Instrument Sans, Fraunces, Playwrite IE, Boldonse and DM Mono via Google Fonts.</p>
 </div></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
@@ -483,14 +574,14 @@ function layoutBills(){const W=$('bills').clientWidth,H=$('bills').clientHeight,
 function drawBills(){const g=layoutBills();bs.selectAll('*').remove();
  bs.append('text').attr('x',g.x0).attr('y',16).attr('font-size',13).attr('fill','currentColor').text('$200 = 200 one-dollar bills');
  bs.selectAll('rect.b').data(d3.range(200)).join('rect').attr('class','b').attr('width',g.bw).attr('height',g.bh).attr('rx',2)
-  .attr('x',i=>g.pos(i)[0]).attr('y',i=>g.pos(i)[1]).attr('fill','#4f9d69');sent&&melt(true);}
+  .attr('x',i=>g.pos(i)[0]).attr('y',i=>g.pos(i)[1]).attr('fill','#6f9e8f');sent&&melt(true);}
 function melt(instant){const g=layoutBills(),c=cost(),nf=Math.round(c.fee),nx=Math.round(c.fx),lost=nf+nx;
  const dur=instant||RM?0:900,py=g.H-34,pw=Math.min(g.bw,14);
  const fx0=g.x0,xx0=g.x0+Math.min(220,g.W*0.34);
  bs.selectAll('rect.b').transition().duration(dur).delay(i=>instant||RM?0:(199-i)*5)
   .attr('x',i=>{if(i>=200-nf){const k=199-i;return fx0+(k%10)*(pw+2)}if(i>=200-lost){const k=199-nf-i;return xx0+(k%10)*(pw+2)}return g.pos(i)[0]})
   .attr('y',i=>{if(i>=200-nf){const k=199-i;return py-Math.floor(k/10)*9}if(i>=200-lost){const k=199-nf-i;return py-Math.floor(k/10)*9}return g.pos(i)[1]})
-  .attr('width',i=>i>=200-lost?pw:g.bw).attr('fill',i=>i>=200-nf?'#d1342f':i>=200-lost?'#f08a8a':'#4f9d69');
+  .attr('width',i=>i>=200-lost?pw:g.bw).attr('fill',i=>i>=200-nf?'#da525d':i>=200-lost?'#f0a7ad':'#6f9e8f');
  bs.selectAll('text.lab').remove();
  bs.append('text').attr('class','lab').attr('x',fx0).attr('y',g.H-8).attr('font-size',12).attr('fill','currentColor').text(`fee ${usd(c.fee)}`);
  bs.append('text').attr('class','lab').attr('x',xx0).attr('y',g.H-8).attr('font-size',12).attr('fill','currentColor').text(`exchange rate ${usd(c.fx)}`);
@@ -502,7 +593,7 @@ $('sendBtn').addEventListener('click',()=>{sent=true;melt();$('sendBtn').textCon
 new ResizeObserver(drawBills).observe($('bills'));
 
 /* ---------- her week ---------- */
-const ACT={sleep:['Sleep','#3b3f8f'],work:['Main job','#2a9d8f'],extra:['Extra shift','#e9a800'],second:['Second job','#f08a8a'],commute:['Commute','#6c7a89'],church:['Church','#9b72cf'],call:['Call home','#25d366'],rest:['Rest & life','#e7e3f4']};
+const ACT={sleep:['Sleep','#3d5b7a'],work:['Main job','#6f9e8f'],extra:['Extra shift','#e2b540'],second:['Second job','#da525d'],commute:['Commute','#8c8a74'],church:['Church','#a98bb5'],call:['Call home','#9ccf9c'],rest:['Rest & life','#f6ecc9']};
 function weekData(s){const D=[];for(let d=0;d<7;d++)for(let h=0;h<24;h++){let a='rest';const work=[0,2,4].includes(d);
  const sleepEnd=work?(s>=3?5:6):8,sleepStart=s>=3&&work?0:23;
  if(h<sleepEnd||h>=24)a='sleep';if(!work&&h<8&&!(s>=2&&d===5&&h>=7))a='sleep';if(h>=23&&!(s>=3&&work))a='sleep';
@@ -524,12 +615,20 @@ $('wlegend').innerHTML=Object.values(ACT).map(a=>`<span style="--c:${a[1]}">${a[
 new ResizeObserver(drawWeek).observe($('week'));
 function setWeek(n){wstep=Math.max(0,Math.min(3,n));document.querySelectorAll('#wsteps .st').forEach(st=>st.classList.toggle('is-active',+st.dataset.s===wstep));$('wNext').disabled=wstep===3;$('wBack').disabled=wstep===0;$('wNext').classList.toggle('pulse',wstep<3);drawWeek();}
 $('wNext').addEventListener('click',()=>setWeek(wstep+1));$('wBack').addEventListener('click',()=>setWeek(wstep-1));setWeek(0);
+// Link the "$200 can't cover $420" choice to her week: what the reader chose there shows up here
+function bridge(){const used=give.reduce((a,b)=>a+b,0),unmet=REQ.reduce((a,r)=>a+r.a,0)-used,sh=$('shift').getAttribute('aria-pressed')==='true',dp=$('dip').getAttribute('aria-pressed')==='true';let t;
+ if(sh)t='Back in “$200 can’t cover $420”, you gave her the extra shift. Here is what that shift takes out of her week.';
+ else if(dp)t='Back in “$200 can’t cover $420”, you spent her nursing-school savings. Her week looks the same for now, but next month there are no savings left to fall back on.';
+ else if(used>0&&unmet>0)t=`Back in “$200 can’t cover $420”, $${unmet} of the asks went unmet. To close that gap next month, she takes on more hours.`;
+ else t='Whatever she decides, the gap between $200 and $420 gets paid somewhere. Usually it is paid in hours.';
+ $('wbridge').textContent=t;}
+$('shift').addEventListener('click',()=>{setWeek(Math.max(wstep,1));bridge()});$('dip').addEventListener('click',bridge);$('reqs').addEventListener('click',()=>setTimeout(bridge,0));bridge();
 
 /* ---------- 100 senders ---------- */
 const P=[["Extra hours",56,"worked extra hours or took another job to keep sending."],["Go without",69,"regularly make sacrifices in their own lives to keep sending."],["Too much",69,"say supporting family is sometimes too much to bear."],["Lonely",58,"often feel lonely."],["Purpose",81,"say sending gives their life a sense of purpose."]];let pi=0;
 $('pplBtns').innerHTML=P.map((p,i)=>`<button aria-pressed="${i===0}" data-i="${i}">${p[0]}</button>`).join('');
 const pp=d3.select('#ppl');
-function drawPpl(){const W=$('ppl').clientWidth,H=$('ppl').clientHeight,s=Math.min(W/10,H/10),x0=(W-s*10)/2;const n=P[pi][1],col=pi===4?'#25d366':'#e9a800';
+function drawPpl(){const W=$('ppl').clientWidth,H=$('ppl').clientHeight,s=Math.min(W/10,H/10),x0=(W-s*10)/2;const n=P[pi][1],col=pi===4?'#9ccf9c':'#e2b540';
  const g=pp.selectAll('g.p').data(d3.range(100)).join(en=>{const g=en.append('g').attr('class','p');g.append('circle').attr('r',s*.14).attr('cy',-s*.18);g.append('path').attr('d',`M${-s*.2} ${s*.28} Q0 ${-s*.08} ${s*.2} ${s*.28}Z`);return g})
   .attr('transform',i=>`translate(${x0+(i%10)*s+s/2},${Math.floor(i/10)*s+s/2})`);
  g.selectAll('circle,path').transition().duration(RM?0:500).delay(function(){const i=d3.select(this.parentNode).datum();return RM?0:i*6}).attr('fill',function(){const i=d3.select(this.parentNode).datum();return i<n?col:'#ffffff33'});
@@ -539,7 +638,7 @@ new ResizeObserver(drawPpl).observe($('ppl'));
 
 /* ---------- body ---------- */
 const bd=$('body');bd.innerHTML=`<path d="M150 30 C110 30 98 62 100 92 C102 124 122 144 150 144 C178 144 198 124 200 92 C202 62 190 30 150 30Z M150 150 C80 150 60 200 56 300 L60 370 L240 370 L244 300 C240 200 220 150 150 150Z" fill="none" stroke="currentColor" stroke-width="3" opacity=".6"/>`+
- HOT.map((h,i)=>`<g class="hot" tabindex="0" role="button" aria-label="${h.k}" data-i="${i}"><circle cx="${h.x}" cy="${h.y}" r="26" fill="#d1342f" opacity=".25"><animate attributeName="r" values="14;22;14" dur="2.4s" repeatCount="indefinite"/></circle><circle cx="${h.x}" cy="${h.y}" r="9" fill="#d1342f"/></g>`).join('');
+ HOT.map((h,i)=>`<g class="hot" tabindex="0" role="button" aria-label="${h.k}" data-i="${i}"><circle cx="${h.x}" cy="${h.y}" r="26" fill="#da525d" opacity=".25"><animate attributeName="r" values="14;22;14" dur="2.4s" repeatCount="indefinite"/></circle><circle cx="${h.x}" cy="${h.y}" r="9" fill="#da525d"/></g>`).join('');
 const pickHot=e=>{const g=e.target.closest('.hot');if(!g)return;say('t4',HOT[+g.dataset.i].t)};
 bd.addEventListener('click',pickHot);bd.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pickHot(e)}});
 
@@ -558,8 +657,8 @@ const sv=$('scale');
 function drawScale(){const d=onB.size-onL.size,ang=Math.max(-14,Math.min(14,d*3.2));
  sv.innerHTML=`<line x1="200" y1="60" x2="200" y2="240" stroke="currentColor" stroke-width="6"/><path d="M150 248 L250 248 L200 230Z" fill="currentColor"/>
  <g style="transition:transform .6s;transform-origin:200px 60px;transform:rotate(${-ang}deg)"><line x1="60" y1="60" x2="340" y2="60" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
- <g transform="translate(60,60)" style="transition:transform .6s;transform:translate(60px,60px) rotate(${ang}deg)"><line x1="0" y1="0" x2="-40" y2="90" stroke="currentColor"/><line x1="0" y1="0" x2="40" y2="90" stroke="currentColor"/><path d="M-50 90 Q0 120 50 90Z" fill="#d1342f"/>${[...onB].slice(0,5).map((t,k)=>`<text x="${-36+k*18}" y="84" font-size="18" text-anchor="middle">${ICON[t]||''}</text>`).join('')}<text y="140" text-anchor="middle" font-size="15" fill="currentColor">weight · ${onB.size}</text></g>
- <g style="transition:transform .6s;transform:translate(340px,60px) rotate(${ang}deg)"><line x1="0" y1="0" x2="-40" y2="90" stroke="currentColor"/><line x1="0" y1="0" x2="40" y2="90" stroke="currentColor"/><path d="M-50 90 Q0 120 50 90Z" fill="#0b6e4f"/>${[...onL].slice(0,5).map((t,k)=>`<text x="${-36+k*18}" y="84" font-size="18" text-anchor="middle">${ICON[t]||''}</text>`).join('')}<text y="140" text-anchor="middle" font-size="15" fill="currentColor">meaning · ${onL.size}</text></g></g>`;
+ <g transform="translate(60,60)" style="transition:transform .6s;transform:translate(60px,60px) rotate(${ang}deg)"><line x1="0" y1="0" x2="-40" y2="90" stroke="currentColor"/><line x1="0" y1="0" x2="40" y2="90" stroke="currentColor"/><path d="M-50 90 Q0 120 50 90Z" fill="#da525d"/>${[...onB].slice(0,5).map((t,k)=>`<text x="${-36+k*18}" y="84" font-size="18" text-anchor="middle">${ICON[t]||''}</text>`).join('')}<text y="140" text-anchor="middle" font-size="15" fill="currentColor">weight · ${onB.size}</text></g>
+ <g style="transition:transform .6s;transform:translate(340px,60px) rotate(${ang}deg)"><line x1="0" y1="0" x2="-40" y2="90" stroke="currentColor"/><line x1="0" y1="0" x2="40" y2="90" stroke="currentColor"/><path d="M-50 90 Q0 120 50 90Z" fill="#112f2c"/>${[...onL].slice(0,5).map((t,k)=>`<text x="${-36+k*18}" y="84" font-size="18" text-anchor="middle">${ICON[t]||''}</text>`).join('')}<text y="140" text-anchor="middle" font-size="15" fill="currentColor">meaning · ${onL.size}</text></g></g>`;
  $('t5').textContent=d>2?TEXT.scaleThoughts.heavy:d<-2?TEXT.scaleThoughts.meaning:TEXT.scaleThoughts.both;}
 const chips=(id,arr,set)=>{$(id).innerHTML=arr.map(t=>`<button data-t="${t}" aria-pressed="${set.has(t)}"><span aria-hidden="true">${ICON[t]||''}</span> ${t}</button>`).join('');$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const t=b.dataset.t;set.has(t)?set.delete(t):set.add(t);b.setAttribute('aria-pressed',set.has(t));drawScale();})};
 chips('cb',CB,onB);chips('cl',CL,onL);drawScale();
@@ -570,31 +669,126 @@ const gp=d3.select('#gaps');
 function drawGaps(){const W=$('gaps').clientWidth,H=$('gaps').clientHeight,cols=W<560?2:5,rows=Math.ceil(TH.length/cols),cw=W/cols,chh=H/rows;gp.selectAll('*').remove();
  TH.forEach((t,i)=>{const cx=(i%cols)*cw+cw/2,cy=Math.floor(i/cols)*chh+chh/2-10,g=gp.append('g');
   const pts=d3.packSiblings(d3.range(t[1]).map(()=>({r:5.5})));const R=t[1]?d3.packEnclose(pts).r:22;
-  g.append('circle').attr('cx',cx).attr('cy',cy).attr('r',R+6).attr('fill','none').attr('stroke',t[1]<=2?'#d1342f':'currentColor').attr('stroke-dasharray',t[1]?null:'5 4').attr('opacity',t[1]?.25:.9);
-  g.selectAll('circle.d').data(pts).join('circle').attr('class','d').attr('cx',cx).attr('cy',cy).attr('r',0).attr('fill',t[1]<=2?'#d1342f':'#0b6e4f')
+  g.append('circle').attr('cx',cx).attr('cy',cy).attr('r',R+6).attr('fill','none').attr('stroke',t[1]<=2?'#da525d':'currentColor').attr('stroke-dasharray',t[1]?null:'5 4').attr('opacity',t[1]?.25:.9);
+  g.selectAll('circle.d').data(pts).join('circle').attr('class','d').attr('cx',cx).attr('cy',cy).attr('r',0).attr('fill',t[1]<=2?'#da525d':'#0b6e4f')
    .transition().duration(RM?0:700).delay((d,j)=>RM?0:j*25).attr('cx',d=>cx+d.x).attr('cy',d=>cy+d.y).attr('r',5);
   g.append('text').attr('x',cx).attr('y',cy+R+24).attr('text-anchor','middle').attr('font-size',13).attr('fill','currentColor').text(`${t[0]} · ${t[1]}`);});}
 let gapsDrawn=false;new IntersectionObserver(es=>{if(es[0].isIntersecting&&!gapsDrawn){gapsDrawn=true;drawGaps();new ResizeObserver(drawGaps).observe($('gaps'))}},{threshold:.3}).observe($('gaps'));
 
-/* ---------- your receipt ---------- */
-$('ychecks').innerHTML=YC.map((c,i)=>`<label><input type="checkbox" data-i="${i}">${c}</label>`).join('');
-const FXR={cash:2.54,mobile:0.88,bank:1.11},HRS={'Picked up an extra shift':8,'Lost sleep':6};let printed=false;
-function drawYR(){const s=parseFloat($('ys').value)||0,f=Math.max(0,parseFloat($('yf').value)||0),m=$('ym').value,fx=s*FXR[m]/100,got=Math.max(0,s-f-fx),w=parseFloat($('yw').value)||0,
- hid=[...$('ychecks').querySelectorAll('input:checked')].map(c=>YC[+c.dataset.i]),hrs=hid.reduce((a,h)=>a+(HRS[h]||0),0),pct=v=>s?(v/s*100):0;
- if(!printed){$('yr').innerHTML='<div style="text-align:center;color:#999;padding:40px 0">Your receipt prints here.</div>';return;}
- $('yr').innerHTML=`<div style="text-align:center;font-weight:500;margin-bottom:4px">YOUR FULL RECEIPT</div><div style="text-align:center;font-size:12px;color:#777;margin-bottom:12px">the part the app shows, and the part it doesn't</div>
- <div class="rbar" role="img" aria-label="Of ${usd(s)}: ${usd(got)} arrives, ${usd(f)} fee, ${usd(fx)} exchange-rate margin"><i style="flex:${got};background:#0b6e4f"></i><i style="flex:${f};background:#d1342f"></i><i style="flex:${fx};background:#f08a8a"></i></div>
- <div class="rrow"><span>You sent</span><span>${usd(s)}</span></div>
- <div class="rrow"><span>Transfer fee</span><span>-${usd(f)}</span></div>
- <div class="rrow"><span>Exchange-rate margin (hidden)</span><span>-${usd(fx)}</span></div>
- <div class="rrow" style="font-weight:600"><span>Arrived home</span><span>${usd(got)}</span></div>
- <div class="rrow small"><span>Lost on the way</span><span>${pct(f+fx).toFixed(1)}%</span></div>
- ${w>0?`<div class="rrow small"><span>Hours of work this transfer took</span><span>${(s/w).toFixed(1)} h</span></div>`:''}
- <div class="rtot">The part the receipt didn't show</div>${hid.length?hid.map(h=>`<div class="rrow hid"><span>${h}</span><span>${HRS[h]?'~'+HRS[h]+' h':'✓'}</span></div>`).join(''):'<div class="rrow" style="color:#999"><span>Nothing ticked</span></div>'}
- ${hrs?`<div class="rrow" style="font-weight:600"><span>Extra hours it cost you</span><span>~${hrs} h</span></div>`:''}
- <div style="text-align:center;margin-top:14px;font-family:Caveat,cursive;font-size:24px;color:#0b6e4f">${hid.includes('Felt proud I could help')?'Heavy, and worth it. Both.':'Thank you for carrying it.'}</div>`;}
-$('yprint').addEventListener('click',()=>{printed=true;drawYR();const r=$('yr');r.classList.remove('printing');void r.offsetWidth;r.classList.add('printing');$('yprint').textContent='Reprint my receipt';});
-['ys','yf','ym','yw'].forEach(i=>$(i).addEventListener('input',drawYR));$('ychecks').addEventListener('change',drawYR);drawYR();
+/* ======================= EDIT CHARACTERS HERE =======================
+   Six cards. Money is shown in US dollars a month so routes can be compared.
+   pay = hourly pay in US$, send = what they can spare after essentials,
+   cost = World Bank average total cost (fee + exchange-rate margin, %) for their route,
+   asks = what home asks for this month, stretch = what they can give up or take on
+   (add = $ it frees up, hrs = extra hours of work, weight = what it costs them, locked = why it isn't an option),
+   col = their Sanzo Wada colour combination [dark, light, accent].
+   ===================================================================== */
+const PEOPLE=[
+ {id:'abena',name:'Abena',age:34,job:'Nursing assistant',from:'Silver Spring, USA',to:'Kumasi, Ghana',
+  who:'Mama, brother Kofi, sister Efua',line:'First-born daughter. The family pooled what they had to send her abroad.',
+  pay:19.23,send:200,cost:4.37,combo:'Wada 325',col:['#112f2c','#fbe6a0','#da525d'],
+  asks:[{k:'Kitchen roof',who:'Mama',a:150,i:'🏠'},{k:"Kwame's school fees",who:'Mama',a:120,i:'🎓'},{k:'Shop restock',who:'Kofi',a:60,i:'🛍️'},{k:"Ama's clinic test",who:'Efua',a:90,i:'🩺'}],
+  stretch:[{k:'Pick up an extra shift',add:192,hrs:8,i:'⏳'},{k:'Dip into nursing-school savings',add:200,i:'🎓',w:'Delayed dreams'},{k:'Pack lunch, skip eating out',add:60,i:'🍞'},{k:'Weekend home-care job',add:200,hrs:12,i:'😴'}],
+  end:'They all chipped in to get me here.'},
+ {id:'tunde',name:'Tunde',age:26,job:'Master’s student, part-time warehouse job',from:'Manchester, UK',to:'Lagos, Nigeria',
+  who:'Two younger siblings, Mum',line:'Eldest son. Pays his siblings’ school fees from a student job.',
+  pay:16.24,send:150,cost:1.96,combo:'Wada 343',col:['#064f6e','#ebd3a2','#ae5224'],
+  asks:[{k:"Tolu and Dayo's school fees",who:'Mum',a:240,i:'🎓'},{k:"Mum's blood-pressure pills",who:'Mum',a:50,i:'💊'},{k:"Dad's motorbike repair",who:'Dad',a:70,i:'🔧'},{k:'Church harvest levy',who:'Mum',a:30,i:'⛪'}],
+  stretch:[{k:'Work more hours',add:0,i:'⏳',locked:'Not allowed. His student visa caps work at 20 hours a week in term.'},{k:'Skip meals',add:60,i:'🍞'},{k:'Borrow from a friend',add:100,i:'🤝',w:'Debt'},{k:'Don’t buy the course textbook',add:45,i:'📚',w:'Grades at risk'}],
+  end:'I came here to study. Some weeks I only work.'},
+ {id:'maria',name:'Maria',age:41,job:'Personal support worker',from:'Toronto, Canada',to:'Pampanga, Philippines',
+  who:'Her two children, raised by their grandmother',line:'Has seen her children in person twice in six years.',
+  pay:15.84,send:450,cost:3.55,combo:'Wada 310',col:['#253122','#f5ecc2','#eeb480'],
+  asks:[{k:"Kids' school tuition",who:'Her mother',a:250,i:'🎓'},{k:"Her mother's check-up",who:'Her mother',a:120,i:'🩺'},{k:'House repairs after the typhoon',who:'Her mother',a:200,i:'🏠'},{k:"Daughter's birthday",who:'Her daughter',a:60,i:'🎂'}],
+  stretch:[{k:'Pick up an extra shift',add:127,hrs:8,i:'⏳'},{k:'Weekend private-care job',add:190,hrs:12,i:'😴'},{k:'Cancel her flight home for Christmas',add:300,i:'✈️',w:'Another year away'},{k:'Skip her own dentist visit',add:80,i:'🦷'}],
+  end:'They grow up on a phone screen.'},
+ {id:'ravi',name:'Ravi',age:29,job:'Construction worker',from:'Dubai, UAE',to:'Kerala, India',
+  who:'Parents, younger sister',line:'Still paying back the loan he took for the recruitment agent’s fee.',
+  pay:1.96,send:250,cost:3.72,combo:'Wada 296',col:['#34454c','#f5ecc2','#d8a37b'],
+  asks:[{k:'Recruitment loan instalment',who:'The lender',a:100,i:'📄'},{k:"Parents' household costs",who:'His father',a:120,i:'🍚'},{k:"Sister's wedding fund",who:'His mother',a:80,i:'💍'},{k:"Father's medicine",who:'His mother',a:40,i:'💊'}],
+  stretch:[{k:'Friday overtime in the heat',add:20,hrs:8,i:'☀️'},{k:'Cancel his phone data plan',add:10,i:'📵',w:'Fewer calls home'},{k:'Borrow from another worker',add:60,i:'🤝',w:'More debt'}],
+  end:'Eight hours on a Friday earns twenty dollars.'},
+ {id:'lucia',name:'Lucía',age:38,job:'Farmworker',from:'Central Valley, USA',to:'Michoacán, Mexico',
+  who:'Her mother, her two children',line:'Seasonal work: some months there is no pay at all.',
+  pay:16.57,send:300,cost:4.54,combo:'Wada 278',col:['#004f46','#fdbf68','#d6b43e'],
+  asks:[{k:"Kids' uniforms and books",who:'Her mother',a:90,i:'🎒'},{k:"Mamá's insulin",who:'Her mother',a:80,i:'💉'},{k:'Building her house back home',who:'Herself',a:200,i:'🧱'},{k:"Cousin's funeral",who:'Her aunt',a:60,i:'🕯️'}],
+  stretch:[{k:'Saturday picking',add:133,hrs:8,i:'☀️'},{k:'Spend her winter savings',add:150,i:'❄️',w:'No buffer for the off-season'},{k:'Skip her own doctor visit',add:40,i:'🩺'}],
+  end:'In winter there is no work. I have to send now.'},
+ {id:'you',name:'You',age:'',job:'Your own numbers',from:'Where you live',to:'Where home is',
+  who:'Whoever depends on you',line:'Play your own month. Nothing you type is saved.',
+  pay:20,send:200,cost:4.37,combo:'Wada 190',col:['#111314','#ebd3a2','#d96629'],you:true,
+  asks:[{k:'School fees',who:'',a:150,i:'🎓'},{k:'Medicine',who:'',a:60,i:'💊'},{k:'Rent or repairs',who:'',a:120,i:'🏠'}],
+  stretch:[{k:'Pick up an extra shift',add:0,hrs:8,i:'⏳',perHour:true},{k:'Skip something I need',add:50,i:'🍞'},{k:'Use my savings',add:100,i:'🏦',w:'Less for later'},{k:'Borrow',add:100,i:'🤝',w:'Debt'}],
+  end:''}
+];
+const ROUTES=[['US → Ghana',4.37],['UK → Nigeria',1.96],['Canada → Philippines',3.55],['UAE → India',3.72],['US → Mexico',4.54],['Somewhere else (global average)',6.36]];
+/* ======================= END OF CHARACTERS ======================= */
+
+/* ---------- step into their month ---------- */
+{
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const money=v=>'$'+Math.round(v).toLocaleString();
+let P=null,give=[],on=[],printed=false;
+$('pcards').innerHTML=PEOPLE.map((p,i)=>`<button class="pcard" role="listitem" data-i="${i}" style="--d:${p.col[0]};--l:${p.col[1]};--a:${p.col[2]}">
+ <span class="pc-top"><b class="pc-name">${esc(p.name)}${p.age?', '+p.age:''}</b><span class="pc-route">${esc(p.from)} → ${esc(p.to)}</span></span>
+ <span class="pc-job">${esc(p.job)}</span><span class="pc-line">${esc(p.line)}</span>
+ <span class="pc-play">${p.you?'Play as yourself':'Play as '+esc(p.name)} →</span></button>`).join('');
+$('pcards').addEventListener('click',e=>{const b=e.target.closest('.pcard');if(b)pick(+b.dataset.i)});
+$('pback').addEventListener('click',()=>{$('pgame').hidden=true;$('pcards').hidden=false;$('pcards').scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})});
+function budget(){return P.send+P.stretch.reduce((a,s,i)=>a+(on[i]?(s.perHour?s.hrs*P.pay:s.add):0),0)}
+function pick(i){P=JSON.parse(JSON.stringify(PEOPLE[i]));give=P.asks.map(()=>0);on=P.stretch.map(()=>false);printed=false;
+ const g=$('pgame');g.style.setProperty('--d',P.col[0]);g.style.setProperty('--l',P.col[1]);g.style.setProperty('--a',P.col[2]);
+ $('psnap').innerHTML=P.you?`<div class="ps-name">Your month</div>
+  <div class="yform pyou"><label for="yu-send">I can spare ($ a month)</label><input id="yu-send" type="number" min="0" value="${P.send}">
+  <label for="yu-pay">My hourly pay ($)</label><input id="yu-pay" type="number" min="0" step="0.01" value="${P.pay}">
+  <label for="yu-route">I send from → to</label><select id="yu-route">${ROUTES.map((r,k)=>`<option value="${k}">${r[0]}</option>`).join('')}</select></div>`
+  :`<div class="ps-name">${esc(P.name)}, ${P.age}</div><div class="ps-meta">${esc(P.job)} · ${esc(P.from)} → ${esc(P.to)}</div>
+  <div class="ps-facts"><span><b>$${P.pay.toFixed(2)}</b>an hour</span><span><b>${money(P.send)}</b>to spare this month</span><span><b>${P.asks.length}</b>asks from home</span></div>
+  <p class="ps-line">${esc(P.line)} Sending to: ${esc(P.who)}.</p>`;
+ if(P.you){['yu-send','yu-pay'].forEach(id=>$(id).addEventListener('input',()=>{P.send=Math.max(0,parseFloat($('yu-send').value)||0);P.pay=Math.max(0,parseFloat($('yu-pay').value)||0);clampGive();draw()}));
+  $('yu-route').addEventListener('change',()=>{P.cost=ROUTES[+$('yu-route').value][1];draw()});}
+ $('paskIntro').textContent=P.you?'Name what home asked for, and how much. Then split what you can spare.':`Home asks for ${money(P.asks.reduce((a,r)=>a+r.a,0))}. ${P.name} has ${money(P.send)}. Use + and − to split it.`;
+ $('pasks').innerHTML=P.asks.map((r,k)=>`<div class="req"><div>${P.you?`<input class="yu-ask" data-k="${k}" value="${esc(r.k)}" aria-label="Ask ${k+1}"> <input class="yu-amt" data-k="${k}" type="number" min="0" value="${r.a}" aria-label="Amount for ask ${k+1}">`:`<b>${r.i} ${esc(r.k)}</b> <span class="small mute">· ${esc(r.who)} asked ${money(r.a)}</span>`}<div class="bar"><i id="pb${k}"></i></div></div>
+  <div class="step"><button data-k="${k}" data-d="-10" aria-label="Give $10 less to ${esc(r.k)}">−</button><b class="mono" id="pv${k}">$0</b><button data-k="${k}" data-d="10" aria-label="Give $10 more to ${esc(r.k)}">+</button></div></div>`).join('');
+ $('pstretch').innerHTML=P.stretch.map((s,k)=>`<button class="pst" data-k="${k}" aria-pressed="false" ${s.locked?'disabled':''}><span aria-hidden="true">${s.i}</span> <span><b>${esc(s.k)}</b><small>${s.locked?esc(s.locked):(s.perHour?'+ '+s.hrs+' hours of your pay':'+'+money(s.add))+(s.hrs&&!s.perHour?' · '+s.hrs+' more hours of work':'')}</small></span></button>`).join('');
+ $('psrc').textContent=P.you?'Route costs: World Bank Remittance Prices Worldwide, Q3 2025 averages for sending about $200 (fee + exchange-rate margin). Your own fee may differ.':
+  `${P.name} is a composite, not a real person. Route cost: World Bank Remittance Prices Worldwide, Q3 2025 average (${P.cost}%). Pay, asks and choices are built from public wage data and the research behind this story; amounts are shown in US dollars a month. Colours: ${P.combo}.`;
+ $('pstretchIntro').textContent=P.you?'What will you give up, or take on, to close the gap?':`What will ${P.name} give up, or take on, to close the gap?`;$('precH').textContent=P.you?'Your receipt':`${P.name}’s receipt`;
+ $('pcards').hidden=true;$('pgame').hidden=false;$('pgame').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});draw();}
+function clampGive(){let b=budget(),u=give.reduce((a,c)=>a+c,0);for(let k=give.length-1;k>=0&&u>b;k--){const cut=Math.min(give[k],u-b);give[k]-=cut;u-=cut}}
+$('pasks').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b||!P)return;const k=+b.dataset.k,d=+b.dataset.d,b0=budget(),u=give.reduce((a,c)=>a+c,0);
+ if(d>0){const room=Math.min(d,b0-u,P.asks[k].a-give[k]);if(room<=0)return;give[k]+=room}else give[k]=Math.max(0,give[k]+d);draw()});
+$('pasks').addEventListener('input',e=>{const t=e.target;if(!P)return;const k=+t.dataset.k;if(t.classList.contains('yu-ask'))P.asks[k].k=t.value||'Something else';if(t.classList.contains('yu-amt')){P.asks[k].a=Math.max(0,parseFloat(t.value)||0);give[k]=Math.min(give[k],P.asks[k].a)}draw()});
+$('pstretch').addEventListener('click',e=>{const b=e.target.closest('.pst');if(!b||b.disabled||!P)return;const k=+b.dataset.k;on[k]=!on[k];b.setAttribute('aria-pressed',on[k]);if(!on[k])clampGive();draw()});
+$('pprint').addEventListener('click',()=>{printed=true;draw();const r=$('prec');r.classList.remove('printing');void r.offsetWidth;r.classList.add('printing');$('pprint').textContent='Print it again'});
+function draw(){if(!P)return;const b=budget(),u=give.reduce((a,c)=>a+c,0),ask=P.asks.reduce((a,r)=>a+r.a,0),unmet=Math.max(0,ask-u);
+ $('ppot').textContent=money(b-u)+' left to give';$('punmet').textContent=`${money(unmet)} of ${money(ask)} still unmet`;
+ P.asks.forEach((r,k)=>{$('pv'+k).textContent=money(give[k]);$('pb'+k).style.width=(r.a?give[k]/r.a*100:0)+'%'});
+ const taken=P.stretch.filter((s,k)=>on[k]),covered=P.asks.filter((r,k)=>r.a&&give[k]>=r.a),partial=P.asks.filter((r,k)=>give[k]>0&&give[k]<r.a),left=P.asks.filter((r,k)=>r.a&&give[k]===0);
+ const weight=[...taken.map(s=>s.i),...left.map(()=>'😔')],meaning=[...covered.map(r=>r.i),...partial.map(()=>'🙏🏾')];
+ drawScale(weight,meaning);
+ const d=weight.length-meaning.length;
+ $('pthink').textContent=u===0?'Where do I even start?':(d>1?'It’s costing me more than I have.':d<-1?'They’re covered. That’s what matters.':'Both. Always both.')+(P.end?' '+P.end:'');
+ const sent=u,lost=sent*P.cost/100,hrs=taken.reduce((a,s)=>a+(s.hrs||0),0);
+ if(!printed){$('prec').innerHTML='<div style="text-align:center;color:#8a8a7a;padding:34px 0">The receipt prints here once you send.</div>';return}
+ $('prec').innerHTML=`<div style="text-align:center;font-weight:500">${P.you?'YOUR':esc(P.name.toUpperCase())+"'S"} FULL RECEIPT</div><div style="text-align:center;font-size:12px;color:#777;margin-bottom:10px">${esc(P.from)} → ${esc(P.to)}</div>
+ <div class="rbar" role="img" aria-label="${money(sent-lost)} arrives, ${money(lost)} lost to the fee and exchange rate"><i style="flex:${Math.max(0,sent-lost)};background:var(--d)"></i><i style="flex:${lost};background:var(--a)"></i></div>
+ <div class="rrow"><span>Sent home</span><span>${money(sent)}</span></div>
+ <div class="rrow"><span>Fee + exchange rate (${P.cost}%)</span><span>-${'$'+lost.toFixed(2)}</span></div>
+ <div class="rrow" style="font-weight:600"><span>Arrived</span><span>${'$'+(sent-lost).toFixed(2)}</span></div>
+ ${P.pay>0?`<div class="rrow small"><span>Hours of work it took</span><span>${(sent/P.pay).toFixed(1)} h</span></div>`:''}
+ <div class="rrow small"><span>Asks fully covered</span><span>${covered.length} of ${P.asks.length}</span></div>
+ ${unmet?`<div class="rrow small hid"><span>Still unmet</span><span>${money(unmet)}</span></div>`:''}
+ <div class="rtot">What it took</div>${taken.length?taken.map(s=>`<div class="rrow hid"><span>${s.i} ${esc(s.k)}${s.w?' ('+esc(s.w)+')':''}</span><span>${s.hrs?'+'+s.hrs+' h':'✓'}</span></div>`).join(''):'<div class="rrow" style="color:#999"><span>Nothing extra this month</span></div>'}
+ ${hrs?`<div class="rrow" style="font-weight:600"><span>Extra hours of work</span><span>${hrs} h</span></div>`:''}
+ <div class="rsign">${covered.length===P.asks.length?'Everyone covered. At a cost.':unmet>ask/2?'Not enough. Again.':'Some yes, some not yet.'}</div>`;}
+function drawScale(W,M){const ang=Math.max(-14,Math.min(14,(W.length-M.length)*3.5));
+ const pan=(list,x)=>list.slice(0,6).map((t,k)=>`<text x="${(k%3-1)*22}" y="${78-Math.floor(k/3)*20}" font-size="17" text-anchor="middle">${t}</text>`).join('');
+ $('pscale').innerHTML=`<line x1="200" y1="44" x2="200" y2="216" stroke="currentColor" stroke-width="6"/><path d="M155 224 L245 224 L200 206Z" fill="currentColor"/>
+ <g style="transition:transform .6s;transform-origin:200px 44px;transform:rotate(${-ang}deg)"><line x1="70" y1="44" x2="330" y2="44" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+ <g style="transition:transform .6s;transform:translate(70px,44px) rotate(${ang}deg)"><line x1="0" y1="0" x2="-40" y2="90" stroke="currentColor"/><line x1="0" y1="0" x2="40" y2="90" stroke="currentColor"/>${pan(W)}<path d="M-50 90 Q0 118 50 90Z" fill="var(--a)"/><text y="136" text-anchor="middle" font-size="14" fill="currentColor">what it costs · ${W.length}</text></g>
+ <g style="transition:transform .6s;transform:translate(330px,44px) rotate(${ang}deg)"><line x1="0" y1="0" x2="-40" y2="90" stroke="currentColor"/><line x1="0" y1="0" x2="40" y2="90" stroke="currentColor"/>${pan(M)}<path d="M-50 90 Q0 118 50 90Z" fill="var(--d)"/><text y="136" text-anchor="middle" font-size="14" fill="currentColor">what it gives · ${M.length}</text></g></g>`;}
+}
 
 
 /* ---------- chapters ---------- */
@@ -607,7 +801,7 @@ $('enter').addEventListener('click',()=>go(1));
 
 
 /* ---------- budget ---------- */
-const BUD=[['Take-home pay',2400,'in','#0b6e4f'],['Rent (half a 2-bed)',-1035,'out','#6c7a89'],['Food',-450,'out','#e9a800'],['Transport',-260,'out','#9b72cf'],['Phone, utilities, internet',-150,'out','#2a9d8f'],['Toiletries, church, everything else',-105,'out','#f08a8a'],['Nursing-school savings',-200,'out','#3b3f8f'],['Left to send home',200,'tot','#d1342f']];
+const BUD=[['Take-home pay',2400,'in','#112f2c'],['Rent (half a 2-bed)',-1035,'out','#6c7a89'],['Food',-450,'out','#e2b540'],['Transport',-260,'out','#a98bb5'],['Phone, utilities, internet',-150,'out','#6f9e8f'],['Toiletries, church, everything else',-105,'out','#f0a7ad'],['Nursing-school savings',-200,'out','#3d5b7a'],['Left to send home',200,'tot','#da525d']];
 $('ledger').innerHTML=BUD.map((b,i)=>`<div class="lrow ${b[2]}" id="lr${i}"><span>${b[0]}</span><span class="mono">${b[1]<0?'−':''}$${Math.abs(b[1]).toLocaleString()}</span></div>`).join('');
 $('runB').addEventListener('click',()=>{$('runB').classList.remove('pulse');BUD.forEach((b,i)=>setTimeout(()=>$('lr'+i).classList.add('show'),RM?0:i*450));
  $('bbar').innerHTML=BUD.slice(1).map(b=>`<i title="${b[0]}" style="flex:0;background:${b[3]}"></i>`).join('');
@@ -643,12 +837,12 @@ if(window.vegaEmbed){
  vegaEmbed('#vlReg',{$schema:'https://vega.github.io/schema/vega-lite/v5.json',width:'container',height:240,config:cfg,
   data:{values:[{r:'Sub-Saharan Africa',v:8.46},{r:'Europe & Central Asia',v:6.80},{r:'East Asia & Pacific',v:5.83},{r:'Latin America & Caribbean',v:5.64},{r:'South Asia',v:5.30},{r:'MENA, Afghanistan & Pakistan',v:5.11}]},
   transform:[{calculate:'0','as':'z'}],layer:[{mark:{type:'rule',color:'#8888'},encoding:{y:{field:'r',type:'nominal',sort:{field:'v',order:'descending'},title:null},x:{field:'z',type:'quantitative'},x2:{field:'v'}}},
-   {mark:{type:'point',filled:true,size:160},encoding:{y:{field:'r',type:'nominal',sort:{field:'v',order:'descending'}},x:{field:'v',type:'quantitative',title:'Average cost of sending $200 (%)',scale:{domain:[0,10]}},color:{condition:{test:"datum.r==='Sub-Saharan Africa'",value:'#d1342f'},value:'#0b6e4f'},tooltip:[{field:'r',title:'Region'},{field:'v',title:'Cost %'}]}},
-   {mark:{type:'rule',strokeDash:[5,4],color:'#e9a800',size:2},encoding:{x:{datum:3}}},
-   {mark:{type:'text',align:'left',dx:4,dy:-110,color:'#e9a800'},encoding:{x:{datum:3},text:{value:'UN target 3%'}}}]},{actions:false,renderer:'svg'});
+   {mark:{type:'point',filled:true,size:160},encoding:{y:{field:'r',type:'nominal',sort:{field:'v',order:'descending'}},x:{field:'v',type:'quantitative',title:'Average cost of sending $200 (%)',scale:{domain:[0,10]}},color:{condition:{test:"datum.r==='Sub-Saharan Africa'",value:'#da525d'},value:'#0b6e4f'},tooltip:[{field:'r',title:'Region'},{field:'v',title:'Cost %'}]}},
+   {mark:{type:'rule',strokeDash:[5,4],color:'#b98a12',size:2},encoding:{x:{datum:3}}},
+   {mark:{type:'text',align:'left',dx:4,dy:-110,color:'#b98a12'},encoding:{x:{datum:3},text:{value:'UN target 3%'}}}]},{actions:false,renderer:'svg'});
  vegaEmbed('#vlSvc',{$schema:'https://vega.github.io/schema/vega-lite/v5.json',width:'container',height:200,config:cfg,
   data:{values:L.map(x=>({m:x[2],c:(x[0]+x[1]*2)}))},transform:[{calculate:'random()','as':'j'}],
-  mark:{type:'circle',size:90,opacity:.8},encoding:{y:{field:'m',type:'nominal',title:null},yOffset:{field:'j',type:'quantitative'},x:{field:'c',type:'quantitative',title:'Total cost on $200 (USD)'},color:{field:'m',legend:null,scale:{domain:['Bank account','Cash','Mobile wallet'],range:['#0b6e4f','#d1342f','#25d366']}},tooltip:[{field:'m',title:'Received as'},{field:'c',title:'Cost ($)',format:'.2f'}]}},{actions:false,renderer:'svg'});
+  mark:{type:'circle',size:90,opacity:.8},encoding:{y:{field:'m',type:'nominal',title:null},yOffset:{field:'j',type:'quantitative'},x:{field:'c',type:'quantitative',title:'Total cost on $200 (USD)'},color:{field:'m',legend:null,scale:{domain:['Bank account','Cash','Mobile wallet'],range:['#0b6e4f','#da525d','#25d366']}},tooltip:[{field:'m',title:'Received as'},{field:'c',title:'Cost ($)',format:'.2f'}]}},{actions:false,renderer:'svg'});
 }
 }
 </script></body></html>
